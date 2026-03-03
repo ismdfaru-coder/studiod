@@ -93,7 +93,11 @@ export function TubeTuneContainer() {
             <StatusCard status={state.status} progress={state.progress} />
             
             {state.status === 'completed' && state.downloadUrl && (
-              <DownloadCard url={state.downloadUrl} onReset={reset} />
+              <DownloadCard 
+                url={state.downloadUrl} 
+                onReset={reset} 
+                title={state.metadata?.youtubeTitle}
+              />
             )}
           </div>
         )}
