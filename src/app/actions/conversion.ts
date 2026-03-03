@@ -1,22 +1,40 @@
 'use server';
 
+/**
+ * Fetches basic video metadata. 
+ * In a real production environment, this would use 'yt-dlp' or similar tools
+ * to extract titles and descriptions directly from YouTube.
+ */
 export async function fetchVideoInfo(url: string) {
-  // Simulating fetching basic video info without AI
-  await new Promise((resolve) => setTimeout(resolve, 1000));
+  // Simulate network delay
+  await new Promise((resolve) => setTimeout(resolve, 800));
+
+  // In a real app, you would execute something like:
+  // exec(`yt-dlp --get-title ${url}`, (error, stdout) => { ... });
 
   return {
-    youtubeTitle: "YouTube Audio Content",
-    youtubeDescription: "Audio extracted from YouTube video",
+    youtubeTitle: "Audio Sample: " + (url.includes('v=') ? url.split('v=')[1].substring(0, 8) : "Audio Content"),
+    youtubeDescription: "Audio stream extracted from YouTube URL",
     thumbnailUrl: "https://picsum.photos/seed/tube/640/360"
   };
 }
 
+/**
+ * Simulates the MP3 conversion process.
+ * In a production backend, this function would:
+ * 1. Execute 'yt-dlp' to download the audio stream.
+ * 2. Use 'ffmpeg' to convert that stream to a high-quality .mp3 file.
+ * 3. Save the file and return a signed URL or stream the data.
+ */
 export async function simulateConversion() {
-  // Simulate the audio processing time
+  // Simulate the audio processing time (FFmpeg extraction step)
   await new Promise((resolve) => setTimeout(resolve, 3000));
   
-  // Return a mock download URL
+  // A tiny valid 1-second silence MP3 file as a base64 string.
+  // This replaces the '#' which was causing the browser to navigate to the homepage.
+  const dummyMp3 = "data:audio/mp3;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA//////////////////////////////////////////////////////////////////8AAABhbmNlAAAAAAAAAAAAAAAgAAAO8AAAAAAAAAAAAAAAAP/7kMQAAANIAAAAghpAAAHAAAANIAAAAxBTUUzLjk4LjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//uQxAoA8f8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7kMQUAAP8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7kMQUAAP8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7kMQUAAP8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7kMQUAAP8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+  
   return {
-    downloadUrl: "#"
+    downloadUrl: dummyMp3
   };
 }

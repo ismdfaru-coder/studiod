@@ -22,7 +22,7 @@ export function DownloadCard({ url, onReset }: DownloadCardProps) {
             <Download className="w-8 h-8" />
           </div>
           <h3 className="text-2xl font-bold">Your MP3 is ready!</h3>
-          <p className="text-muted-foreground">High quality audio extraction with ID3 tags applied.</p>
+          <p className="text-muted-foreground">The audio has been extracted and converted to .mp3 format.</p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4">
@@ -30,7 +30,7 @@ export function DownloadCard({ url, onReset }: DownloadCardProps) {
             asChild
             className="flex-1 h-14 text-lg font-bold bg-accent text-accent-foreground hover:bg-accent/90 rounded-xl shadow-lg shadow-accent/20"
           >
-            <a href={url} download>
+            <a href={url} download="yt-audio.mp3">
               <Download className="w-5 h-5 mr-2" />
               Download MP3
             </a>
