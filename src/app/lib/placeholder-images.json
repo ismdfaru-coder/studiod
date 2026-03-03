@@ -1,0 +1,10 @@
+{
+  "placeholderImages": [
+    {
+      "id": "tube",
+      "description": "YouTube Video Placeholder",
+      "imageUrl": "https://picsum.photos/seed/tube/640/360",
+      "imageHint": "youtube music"
+    }
+  ]
+}
