@@ -3,7 +3,7 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Download, RefreshCw, FileAudio, CheckCircle } from 'lucide-react';
+import { Download, RefreshCw, CheckCircle } from 'lucide-react';
 
 interface DownloadCardProps {
   url: string;
@@ -12,11 +12,15 @@ interface DownloadCardProps {
 }
 
 export function DownloadCard({ url, onReset, title }: DownloadCardProps) {
-  // Setting the filename using the logic from your script: %(title)s.mp3
-  // We sanitize the title to ensure it's a valid safe filename.
-  const fileName = title 
-    ? `${title.replace(/[^a-z0-9]/gi, '_').replace(/_+/g, '_')}.mp3` 
-    : "youtube-audio.mp3";
+  /**
+   * Sanitizes the filename to ensure it's safe for all OS systems.
+   * Replaces non-alphanumeric characters with underscores.
+   */
+  const sanitizedTitle = title 
+    ? title.replace(/[^a-z0-9]/gi, '_').replace(/_+/g, '_') 
+    : "youtube_audio";
+    
+  const fileName = `${sanitizedTitle}.mp3`;
 
   return (
     <Card className="border-red-600/30 bg-red-600/5 backdrop-blur-md shadow-2xl animate-in slide-in-from-top-4 duration-500 overflow-hidden">

@@ -20,7 +20,7 @@ export function TubeTuneContainer() {
 
   const handleConvert = async (url: string) => {
     try {
-      // Step 1: Initializing
+      // Step 1: Fetching Info
       setState(prev => ({ ...prev, status: 'fetching', progress: 10, error: null }));
       
       const info = await fetchVideoInfo(url);
@@ -31,13 +31,13 @@ export function TubeTuneContainer() {
       
       const progressInterval = setInterval(() => {
         setState(prev => {
-          if (prev.progress >= 90) {
+          if (prev.progress >= 95) {
             clearInterval(progressInterval);
             return prev;
           }
-          return { ...prev, progress: prev.progress + 5 };
+          return { ...prev, progress: prev.progress + 2 };
         });
-      }, 200);
+      }, 100);
 
       const conversionResult = await simulateConversion();
       clearInterval(progressInterval);
@@ -75,7 +75,7 @@ export function TubeTuneContainer() {
         <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-red-600/10 text-red-600 mb-2">
           <Music className="w-10 h-10" />
         </div>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-white">
           YT → MP3
         </h1>
         <p className="text-muted-foreground text-lg max-w-md mx-auto">
@@ -111,7 +111,7 @@ export function TubeTuneContainer() {
             </Alert>
             <button
               onClick={reset}
-              className="w-full py-3 px-4 rounded-xl bg-secondary text-foreground hover:bg-secondary/80 transition-all font-medium"
+              className="w-full py-4 px-4 rounded-xl bg-secondary text-foreground hover:bg-secondary/80 transition-all font-bold"
             >
               Try Again
             </button>

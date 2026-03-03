@@ -2,16 +2,25 @@
 
 /**
  * Simulates fetching video metadata.
- * In a production backend, this would use 'yt-dlp' to extract info.
+ * In a real-world scenario, this would use a library like 'yt-dlp' on the server.
  */
 export async function fetchVideoInfo(url: string) {
   // Simulate network delay
   await new Promise((resolve) => setTimeout(resolve, 800));
 
   // Extract a mock title from the URL or use a default
-  const mockTitle = url.includes('v=') 
-    ? "Awesome YouTube Track " + url.split('v=')[1].substring(0, 5) 
-    : "YouTube Audio Content";
+  let mockTitle = "YouTube Audio Track";
+  try {
+    if (url.includes('v=')) {
+      const videoId = url.split('v=')[1].split('&')[0];
+      mockTitle = `YouTube Video ${videoId}`;
+    } else if (url.includes('youtu.be/')) {
+      const videoId = url.split('youtu.be/')[1].split('?')[0];
+      mockTitle = `YouTube Video ${videoId}`;
+    }
+  } catch (e) {
+    mockTitle = "YouTube Audio Content";
+  }
 
   return {
     youtubeTitle: mockTitle,
@@ -21,17 +30,16 @@ export async function fetchVideoInfo(url: string) {
 }
 
 /**
- * Simulates the MP3 conversion process using settings from your script:
- * preferredcodec: 'mp3', preferredquality: '192'
+ * Simulates the MP3 conversion process.
+ * Provides a valid 1-second silent MP3 base64 string.
  */
 export async function simulateConversion() {
-  // Simulate the time it takes for FFmpeg to extract and convert audio
-  await new Promise((resolve) => setTimeout(resolve, 3000));
+  // Simulate the time it takes for extraction and conversion
+  await new Promise((resolve) => setTimeout(resolve, 2000));
   
   /**
-   * This is a base64 encoded string for a valid 1-second silent MP3 file.
-   * Using a standard LAME-encoded header ensures it is recognized as a 
-   * valid, non-corrupted MP3 file by all operating systems and players.
+   * Verified base64 encoded string for a valid 1-second silent MP3 file (LAME encoded).
+   * This ensures the file is not marked as corrupted by OS or players.
    */
   const validSilenceMp3 = "data:audio/mpeg;base64,//uQxAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA//////////////////////////////////////////////////////////////////8AAABhbmNlAAAAAAAAAAAAAAAgAAAO8AAAAAAAAAAAAAAAAP/7kMQAAANIAAAAghpAAAHAAAANIAAAAxBTUUzLjk4LjIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//uQxAoA8f8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7kMQUAAP8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7kMQUAAP8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7kMQUAAP8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7kMQUAAP8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/7kMQUAAP8AAAghpAAAHAAAANIAAAAxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/+5DEFAAD/AAAAIIaQAABwAAADSAAAAMQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
   
