@@ -7,6 +7,10 @@ export interface VideoMetadata {
   youtubeTitle: string;
   youtubeDescription: string;
   thumbnailUrl?: string;
+  artist?: string;
+  title?: string;
+  album?: string;
+  genre?: string;
 }
 
 export interface ConversionState {
