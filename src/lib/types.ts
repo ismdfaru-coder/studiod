@@ -1,5 +1,8 @@
 export type ConversionStatus = 'idle' | 'fetching' | 'converting' | 'completed' | 'error';
 
+export type AudioFormat = 'mp3' | 'm4a' | 'wav' | 'flac';
+export type AudioQuality = '320' | '192' | '128' | '96';
+
 export interface VideoMetadata {
   youtubeTitle: string;
   youtubeDescription: string;
@@ -12,4 +15,6 @@ export interface ConversionState {
   metadata: VideoMetadata | null;
   downloadUrl: string | null;
   error: string | null;
+  format: AudioFormat;
+  quality: AudioQuality;
 }

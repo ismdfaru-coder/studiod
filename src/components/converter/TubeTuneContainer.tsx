@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { UrlForm } from './UrlForm';
 import { StatusCard } from './StatusCard';
 import { DownloadCard } from './DownloadCard';
-import type { ConversionState } from '@/lib/types';
+import type { ConversionState, AudioFormat, AudioQuality } from '@/lib/types';
 import { fetchVideoInfo, simulateConversion } from '@/app/actions/conversion';
 import { Music, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -16,17 +16,26 @@ export function TubeTuneContainer() {
     metadata: null,
     downloadUrl: null,
     error: null,
+    format: 'mp3',
+    quality: '192',
   });
 
-  const handleConvert = async (url: string) => {
+  const handleConvert = async (url: string, format: AudioFormat, quality: AudioQuality) => {
     try {
       // Step 1: Fetching Info
-      setState(prev => ({ ...prev, status: 'fetching', progress: 10, error: null }));
+      setState(prev => ({ 
+        ...prev, 
+        status: 'fetching', 
+        progress: 10, 
+        error: null,
+        format,
+        quality
+      }));
       
       const info = await fetchVideoInfo(url);
       setState(prev => ({ ...prev, metadata: info, progress: 30 }));
 
-      // Step 2: Downloading & Converting (Simulating progress)
+      // Step 2: Downloading & Converting (Simulating progress like in the Python hook)
       setState(prev => ({ ...prev, status: 'converting', progress: 40 }));
       
       const progressInterval = setInterval(() => {
@@ -35,11 +44,11 @@ export function TubeTuneContainer() {
             clearInterval(progressInterval);
             return prev;
           }
-          return { ...prev, progress: prev.progress + 2 };
+          return { ...prev, progress: prev.progress + 3 };
         });
-      }, 100);
+      }, 150);
 
-      const conversionResult = await simulateConversion();
+      const conversionResult = await simulateConversion(format, quality);
       clearInterval(progressInterval);
       
       // Step 3: Completed
@@ -54,7 +63,7 @@ export function TubeTuneContainer() {
       setState(prev => ({ 
         ...prev, 
         status: 'error', 
-        error: "Failed to download MP3. Please check the URL and try again." 
+        error: "Download failed. FFmpeg or yt-dlp simulation error." 
       }));
     }
   };
@@ -66,6 +75,8 @@ export function TubeTuneContainer() {
       metadata: null,
       downloadUrl: null,
       error: null,
+      format: 'mp3',
+      quality: '192',
     });
   };
 
@@ -79,7 +90,7 @@ export function TubeTuneContainer() {
           YT → MP3
         </h1>
         <p className="text-muted-foreground text-lg max-w-md mx-auto">
-          Fast and simple MP3 extraction.
+          Fast and high-quality audio extraction.
         </p>
       </header>
 
@@ -97,6 +108,7 @@ export function TubeTuneContainer() {
                 url={state.downloadUrl} 
                 onReset={reset} 
                 title={state.metadata?.youtubeTitle}
+                format={state.format}
               />
             )}
           </div>
@@ -120,7 +132,7 @@ export function TubeTuneContainer() {
       </main>
 
       <footer className="text-center pt-8 text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} YT to MP3 Downloader</p>
+        <p>© {new Date().getFullYear()} YouTube Audio Downloader</p>
       </footer>
     </div>
   );

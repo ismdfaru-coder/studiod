@@ -9,18 +9,19 @@ interface DownloadCardProps {
   url: string;
   onReset: () => void;
   title?: string;
+  format?: string;
 }
 
-export function DownloadCard({ url, onReset, title }: DownloadCardProps) {
+export function DownloadCard({ url, onReset, title, format = 'mp3' }: DownloadCardProps) {
   /**
-   * Sanitizes the filename to ensure it's safe for all OS systems.
-   * Replaces non-alphanumeric characters with underscores.
+   * Sanitizes the filename using the actual video title fetched from metadata.
+   * Matches '%(title)s.%(ext)s' logic from your script.
    */
   const sanitizedTitle = title 
-    ? title.replace(/[^a-z0-9]/gi, '_').replace(/_+/g, '_') 
+    ? title.trim().replace(/[^a-z0-9]/gi, '_').replace(/_+/g, '_') 
     : "youtube_audio";
     
-  const fileName = `${sanitizedTitle}.mp3`;
+  const fileName = `${sanitizedTitle}.${format}`;
 
   return (
     <Card className="border-red-600/30 bg-red-600/5 backdrop-blur-md shadow-2xl animate-in slide-in-from-top-4 duration-500 overflow-hidden">
@@ -29,9 +30,9 @@ export function DownloadCard({ url, onReset, title }: DownloadCardProps) {
           <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 text-green-500">
             <CheckCircle className="w-8 h-8" />
           </div>
-          <h3 className="text-2xl font-bold text-white">✓ MP3 Ready!</h3>
+          <h3 className="text-2xl font-bold text-white">✓ Audio Ready!</h3>
           <p className="text-muted-foreground line-clamp-2 italic px-4">
-            {title ? `"${title}"` : "The audio file"}
+            {title ? `"${title}.${format}"` : `The ${format.toUpperCase()} file`}
           </p>
         </div>
 
@@ -42,7 +43,7 @@ export function DownloadCard({ url, onReset, title }: DownloadCardProps) {
           >
             <a href={url} download={fileName}>
               <Download className="w-5 h-5 mr-2" />
-              Download MP3
+              Download {format.toUpperCase()}
             </a>
           </Button>
           <Button
@@ -51,7 +52,7 @@ export function DownloadCard({ url, onReset, title }: DownloadCardProps) {
             className="w-full h-12 text-muted-foreground hover:text-white transition-colors"
           >
             <RefreshCw className="w-4 h-4 mr-2" />
-            Convert Another URL
+            Download Another URL
           </Button>
         </div>
       </CardContent>
