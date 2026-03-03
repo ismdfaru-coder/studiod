@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { UrlForm } from './UrlForm';
 import { StatusCard } from './StatusCard';
 import { DownloadCard } from './DownloadCard';
-import type { ConversionState, ConversionStatus, VideoMetadata } from '@/lib/types';
+import type { ConversionState } from '@/lib/types';
 import { fetchVideoInfo, simulateConversion } from '@/app/actions/conversion';
 import { Music, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -20,24 +20,24 @@ export function TubeTuneContainer() {
 
   const handleConvert = async (url: string) => {
     try {
-      // Step 1: Fetching Info
-      setState(prev => ({ ...prev, status: 'fetching', progress: 20, error: null }));
-      const info = await fetchVideoInfo(url);
+      // Step 1: Initializing
+      setState(prev => ({ ...prev, status: 'fetching', progress: 10, error: null }));
       
-      setState(prev => ({ ...prev, metadata: info, progress: 40 }));
+      const info = await fetchVideoInfo(url);
+      setState(prev => ({ ...prev, metadata: info, progress: 30 }));
 
-      // Step 2: Converting
-      setState(prev => ({ ...prev, status: 'converting', progress: 50 }));
+      // Step 2: Downloading & Converting (Simulating progress)
+      setState(prev => ({ ...prev, status: 'converting', progress: 40 }));
       
       const progressInterval = setInterval(() => {
         setState(prev => {
-          if (prev.progress >= 95) {
+          if (prev.progress >= 90) {
             clearInterval(progressInterval);
             return prev;
           }
-          return { ...prev, progress: prev.progress + 10 };
+          return { ...prev, progress: prev.progress + 5 };
         });
-      }, 400);
+      }, 200);
 
       const conversionResult = await simulateConversion();
       clearInterval(progressInterval);
@@ -54,7 +54,7 @@ export function TubeTuneContainer() {
       setState(prev => ({ 
         ...prev, 
         status: 'error', 
-        error: "An error occurred. Check the URL and try again." 
+        error: "Failed to download MP3. Please check the URL and try again." 
       }));
     }
   };
@@ -75,11 +75,11 @@ export function TubeTuneContainer() {
         <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-red-600/10 text-red-600 mb-2">
           <Music className="w-10 h-10" />
         </div>
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground font-headline">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
           YT → MP3
         </h1>
         <p className="text-muted-foreground text-lg max-w-md mx-auto">
-          Simple YouTube to MP3 Downloader.
+          Fast and simple MP3 extraction.
         </p>
       </header>
 
@@ -88,7 +88,7 @@ export function TubeTuneContainer() {
           <UrlForm onConvert={handleConvert} isLoading={false} />
         )}
 
-        {state.status !== 'idle' && state.status !== 'error' && (
+        {(state.status !== 'idle' && state.status !== 'error') && (
           <div className="space-y-6">
             <StatusCard status={state.status} progress={state.progress} />
             
@@ -116,7 +116,7 @@ export function TubeTuneContainer() {
       </main>
 
       <footer className="text-center pt-8 text-sm text-muted-foreground">
-        <p>© {new Date().getFullYear()} YT to MP3</p>
+        <p>© {new Date().getFullYear()} YT to MP3 Downloader</p>
       </footer>
     </div>
   );
